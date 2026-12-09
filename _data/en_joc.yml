@@ -1,3 +1,13 @@
+- id: "mobilitat"
+  titol: "La mobilitat que volem"
+  subtitol: "Informe de Mobilitat de Llucmajor"
+  imatge: "/imatges/pelotasso.png" # Posa aquí una foto impactant de territori
+  data: "Novembre 2026"
+  estat: "EN VIGILÀNCIA"
+  color_estat: "bg-amber-500 text-mes-dark" # Pots usar "bg-amber-500 text-mes-dark" si és "EN VIGILÀNCIA" o verd si està "ATURAT"
+  descripcio_curta: "Exigim freqüències de bus adequades, connexions directes entre Llucmajor, s'Arenal i les urbanitzacions, i alternatives reals al vehicle privat."
+  enllac: "/en-joc/mobilitat/"
+
 - id: "llei-pelotasso"
   titol: "La Llei del 'Pelotasso'"
   subtitol: "Projectes Residencials Estratègics"
