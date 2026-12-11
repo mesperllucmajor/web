@@ -1,3 +1,13 @@
+- id: "movilidad"
+  titol: "La movilidad que queremos"
+  subtitol: "Informe de Movilidad de Llucmajor"
+  imatge: "/imatges/Mobilitat.png"
+  data: "Noviembre 2026"
+  estat: "EN VIGILANCIA"
+  color_estat: "bg-amber-500 text-mes-dark"
+  descripcio_curta: "Exigimos frecuencias de autobús adecuadas, conexiones directas entre Llucmajor, s'Arenal y las urbanizaciones, y alternativas reales al vehículo privado."
+  enllac: "/es/en-juego/lucha-por-la-movilidad/"
+
 - id: "ley-pelotazo"
   titol: "La Ley del 'Pelotazo'"
   subtitol: "Proyectos Residenciales Estratégicos"
