@@ -4,59 +4,112 @@ title: Llucmajor en Juego | MÉS per Llucmajor
 permalink: /es/en-juego/
 ---
 
-<!-- CABECERA DE ALERTA -->
-<header class="relative h-[400px] md:h-[500px] flex items-center justify-center overflow-hidden bg-mes-dark text-center border-b-8 border-red-600">
-    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-stone-900 via-mes-dark to-black opacity-90"></div>
-    
-    <div class="relative z-10 w-full px-8 flex flex-col items-center mt-12 md:mt-16">
-        <span class="text-red-500 font-black uppercase tracking-[0.3em] mb-4 flex items-center gap-2">
-            <svg class="w-6 h-6 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-            Campañas Activas
-        </span>
-        <h1 class="text-6xl md:text-8xl lg:text-[110px] font-black uppercase text-white tracking-tighter leading-none mb-6 animate-fade" style="text-shadow: 0 4px 10px rgba(0,0,0,0.5);">
-            Llucmajor<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-700">en Juego</span>
-        </h1>
-    </div>
-</header>
+<div class="animate-fade bg-stone-50 min-h-screen pb-32">
 
-<!-- CONTENEDOR PRINCIPAL -->
-<div class="pt-20 pb-32 px-4 md:px-10 w-full max-w-[1400px] mx-auto text-left">
-    
-    <div class="mb-20 max-w-4xl">
-        <p class="text-stone-500 italic text-xl md:text-2xl pl-8 border-l-4 border-red-600 leading-relaxed">
-            Nuestro territorio, nuestros recursos y nuestra forma de vivir reciben impactos constantes. Aquí hacemos seguimiento de las amenazas activas y te explicamos por qué nos oponemos y cuál es la alternativa.
-        </p>
-    </div>
+    <!-- ==========================================
+         CABECERA DE SECCIÓN
+         ========================================== -->
+    <header class="bg-mes-dark text-white pt-32 pb-20 md:pt-40 md:pb-24 px-4 md:px-8 border-b-8 border-mes-lime relative overflow-hidden">
+        <div class="max-w-[1400px] mx-auto relative z-10 text-left">
+            <span class="inline-block bg-mes-lime text-mes-dark text-xs font-black uppercase tracking-widest px-4 py-1.5 mb-6">
+                Campañas y Fiscalización
+            </span>
+            <h1 class="text-5xl sm:text-7xl md:text-8xl font-black uppercase tracking-tighter leading-none mb-6">
+                Llucmajor <span class="text-mes-lime">en Juego</span>
+            </h1>
+            <p class="text-stone-300 text-lg md:text-2xl max-w-3xl leading-relaxed border-l-4 border-mes-lime pl-6">
+                El futuro de nuestro municipio se decide ahora. Aquí tienes los grandes retos, las amenazas territoriales y las batallas que lideramos en la calle y en las instituciones.
+            </p>
+        </div>
+    </header>
 
-    <div class="flex flex-col gap-16">
-        {% for campanya in site.data.en-juego %}
-        <!-- TARJETA DE CAMPAÑA -->
-        <a href="{{ site.baseurl }}{{ campanya.enllac }}" class="group flex flex-col lg:flex-row bg-white shadow-xl hover:shadow-2xl transition-all duration-500 border border-stone-200 transform hover:-translate-y-2 overflow-hidden">
+    <!-- ==========================================
+         REJILLA DE FRENTES ABIERTOS (LEE DEL .YML)
+         ========================================== -->
+    <main class="max-w-[1400px] mx-auto px-4 md:px-8 -mt-10 relative z-20">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-stretch">
             
-            <div class="w-full lg:w-2/5 aspect-video lg:aspect-auto relative overflow-hidden bg-stone-100 flex-shrink-0">
-                <img src="{{ site.baseurl }}{{ campanya.imatge }}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="{{ campanya.titol }}">
-                <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500"></div>
+            {% for tema in site.data.en-juego %}
+            <article class="bg-white border border-stone-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between group overflow-hidden">
                 
-                <div class="absolute top-6 left-6 {{ campanya.color_estat }} text-xs font-black uppercase tracking-widest px-5 py-2 shadow-lg">
-                    {{ campanya.estat }}
-                </div>
-            </div>
+                <div>
+                    <!-- Imagen superior con etiqueta de estado -->
+                    <div class="relative h-72 sm:h-80 w-full bg-mes-dark overflow-hidden border-b-4 border-mes-dark group-hover:border-mes-lime transition-colors">
+                        <img src="{{ site.baseurl }}{{ tema.imatge }}" 
+                             onerror="this.src='{{ site.baseurl }}/imatges/Llucmajor_aeria.jpg'" 
+                             alt="{{ tema.titol }}" 
+                             class="w-full h-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700" />
+                        
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30"></div>
 
-            <div class="w-full lg:w-3/5 p-10 md:p-16 flex flex-col justify-center relative bg-white">
-                <span class="text-sm font-black uppercase tracking-widest text-stone-400 mb-4">{{ campanya.data }} • Análisis de MÉS</span>
-                
-                <h2 class="text-4xl md:text-5xl lg:text-6xl font-black uppercase text-mes-dark tracking-tighter leading-tight mb-2 group-hover:text-red-600 transition-colors">{{ campanya.titol }}</h2>
-                <h3 class="text-xl md:text-2xl font-bold uppercase tracking-widest text-stone-300 mb-8">{{ campanya.subtitol }}</h3>
-                
-                <p class="text-lg md:text-xl text-stone-600 italic leading-relaxed mb-10">{{ campanya.descripcio_curta }}</p>
-                
-                <div class="mt-auto pt-6 border-t border-stone-100 flex items-center justify-between text-mes-dark group-hover:text-red-600 transition-colors font-black uppercase tracking-widest text-sm md:text-base">
-                    <span>Leer todo el informe</span>
-                    <svg class="w-8 h-8 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                        <!-- Estado (Alerta Máxima, En Vigilancia, etc.) -->
+                        <div class="absolute top-5 left-5">
+                            <span class="{{ tema.color_estat }} text-xs font-black uppercase tracking-widest px-4 py-1.5 shadow-md">
+                                {{ tema.estat }}
+                            </span>
+                        </div>
+
+                        <!-- Fecha -->
+                        <div class="absolute bottom-4 left-5">
+                            <span class="text-white/80 text-xs font-bold uppercase tracking-widest">
+                                {{ tema.data }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Contenido de la tarjeta -->
+                    <div class="p-8 md:p-10 text-left">
+                        <span class="block text-xs font-black uppercase tracking-widest text-stone-400 mb-2">
+                            {{ tema.subtitol }}
+                        </span>
+                        
+                        <h2 class="text-3xl md:text-4xl font-black uppercase text-mes-dark leading-tight mb-5 group-hover:text-mes-lime transition-colors">
+                            {{ tema.titol }}
+                        </h2>
+                        
+                        <p class="text-stone-600 text-base md:text-lg leading-relaxed">
+                            {{ tema.descripcio_curta }}
+                        </p>
+                    </div>
                 </div>
+
+                <!-- Pie de tarjeta / Botón de acción -->
+                <div class="px-8 md:px-10 pb-8 md:pb-10 pt-2">
+                    <a href="{{ site.baseurl }}{{ tema.enllac }}" 
+                       class="w-full bg-mes-dark text-white group-hover:bg-mes-lime group-hover:text-mes-dark font-black uppercase text-xs md:text-sm tracking-widest py-4 px-6 flex items-center justify-between transition-colors">
+                        <span>Analizar a fondo y ver propuestas</span>
+                        <svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </a>
+                </div>
+
+            </article>
+            {% endfor %}
+
+        </div>
+
+        <!-- ==========================================
+             BUZÓN DE DENUNCIA / PROPÓN UN TEMA
+             ========================================== -->
+        <div class="mt-20 bg-white border-2 border-mes-dark p-8 md:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 shadow-lg">
+            <div class="max-w-2xl text-left">
+                <span class="inline-block bg-mes-dark text-mes-lime text-xs font-black uppercase tracking-widest px-3 py-1 mb-3">
+                    Vigilancia Ciudadana
+                </span>
+                <h3 class="text-3xl md:text-4xl font-black uppercase text-mes-dark leading-tight mb-3">
+                    ¿Hay algún problema grave en tu barrio?
+                </h3>
+                <p class="text-stone-600 text-base md:text-lg leading-relaxed">
+                    Si detectas una irregularidad urbanística, un servicio público que no funciona o una amenaza para nuestro territorio, avísanos. Lo investigaremos y lo llevaremos al Pleno.
+                </p>
             </div>
-        </a>
-        {% endfor %}
-    </div>
+            <a href="{{ site.baseurl }}/es/contacto/" class="btn-primary whitespace-nowrap shadow-md">
+                Envía un aviso a MÉS
+            </a>
+        </div>
+
+    </main>
 
 </div>
