@@ -77,7 +77,32 @@
                 <a href="{{ site.baseurl }}/propostes/" class="hover:text-mes-lime transition-colors">El Nostre Model</a>
                 <a href="{{ site.baseurl }}/actualitat/" class="hover:text-mes-lime transition-colors">Feina feta</a>
                 <a href="{{ site.baseurl }}/videos/" class="hover:text-mes-lime transition-colors">Vídeos</a>
-                <a href="{{ site.baseurl }}/en-joc/" class="hover:text-mes-lime transition-colors">Llucmajor en joc</a>
+                
+                <!-- DESPLEGABLE DINÀMIC: LLUCMAJOR EN JOC -->
+                <div class="relative group py-2">
+                    <a href="{{ site.baseurl }}/en-joc/" class="hover:text-mes-lime transition-colors inline-flex items-center gap-1.5">
+                        <span>Llucmajor en joc</span>
+                        <svg class="w-4 h-4 transition-transform duration-200 group-hover:rotate-180 text-mes-lime" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </a>
+                    
+                    <div class="absolute left-0 top-full pt-2 w-80 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                        <div class="bg-mes-dark text-white shadow-2xl border-t-4 border-mes-lime flex flex-col">
+                            {% for tema in site.data.en_joc %}
+                            <a href="{{ site.baseurl }}{{ tema.enllac }}" class="px-6 py-4 text-xs hover:bg-mes-lime hover:text-mes-dark transition-colors border-b border-white/10 flex flex-col gap-1">
+                                <span class="leading-snug">{{ tema.titol }}</span>
+                                <span class="text-[9px] text-stone-400 group-hover:text-mes-dark/70 tracking-widest">{{ tema.estat }}</span>
+                            </a>
+                            {% endfor %}
+                            <a href="{{ site.baseurl }}/en-joc/" class="px-6 py-3.5 text-[10px] text-mes-lime hover:text-white bg-black/50 transition-colors flex items-center justify-between">
+                                <span>Tots els fronts oberts</span>
+                                <span>→</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
                 <a href="{{ site.baseurl }}/equip/" class="hover:text-mes-lime transition-colors">L'equip</a>
                 <a href="{{ site.baseurl }}/contacte/" class="btn-primary !px-6 !py-3 text-[11px] shadow-md hover:shadow-lg">Contacte</a>
                 
@@ -98,13 +123,23 @@
             </button>
         </div>
 
-        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white border-t-2 border-stone-100 shadow-2xl z-10 text-left">
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white border-t-2 border-stone-100 shadow-2xl z-10 text-left max-h-[85vh] overflow-y-auto">
             <div class="flex flex-col px-10 py-10 gap-8 font-black uppercase text-xl md:text-2xl tracking-widest text-left">
                 <a href="{{ site.baseurl }}/" class="hover:text-mes-lime transition-colors block">Inici</a>
                 <a href="{{ site.baseurl }}/propostes/" class="hover:text-mes-lime transition-colors block">El Nostre Model</a>
                 <a href="{{ site.baseurl }}/actualitat/" class="hover:text-mes-lime transition-colors block">Feina Feta</a>
                 <a href="{{ site.baseurl }}/videos/" class="hover:text-mes-lime transition-colors block">Vídeos</a>
-                <a href="{{ site.baseurl }}/en-joc/" class="hover:text-mes-lime transition-colors block">Llucmajor en joc</a>
+                
+                <!-- SUBMENÚ DINÀMIC MÒBIL -->
+                <div class="flex flex-col gap-4">
+                    <a href="{{ site.baseurl }}/en-joc/" class="hover:text-mes-lime transition-colors block">Llucmajor en joc</a>
+                    <div class="flex flex-col gap-4 pl-5 border-l-4 border-mes-lime text-base md:text-lg text-stone-600">
+                        {% for tema in site.data.en_joc %}
+                        <a href="{{ site.baseurl }}{{ tema.enllac }}" class="hover:text-mes-dark transition-colors">{{ tema.titol }}</a>
+                        {% endfor %}
+                    </div>
+                </div>
+
                 <a href="{{ site.baseurl }}/equip/" class="hover:text-mes-lime transition-colors block">L'equip</a>
                 <a href="{{ site.baseurl }}/contacte/" class="text-mes-lime border-b-4 border-mes-lime self-start pb-2 mt-4 block">Contacte</a>
                 
