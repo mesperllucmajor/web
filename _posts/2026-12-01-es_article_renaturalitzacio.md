@@ -3,7 +3,7 @@ layout: post_es
 title: "Renaturalizar Llucmajor: sombra, salud y espacios devueltos a la ciudadanía"
 category: article
 tags: [Medio ambiente, Urbanismo]
-image: "/imatges/renaturalitzacio-llucmajor.png"
+image: "/imatges/arbrat.png"
 summary: "Menos asfalto y más vida: nuestra propuesta para transformar los núcleos de Llucmajor en refugios climáticos y espacios amables para las personas."
 ---
 
